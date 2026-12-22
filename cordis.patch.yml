@@ -1,0 +1,4 @@
+- insert:
+    - id: classic-tls
+      name: dsh-classic-tls
+      config: {}
