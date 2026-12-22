@@ -1,6 +1,6 @@
 {
   "name": "dsh-classic-tls",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "description": "Use classical TLS key-exchange groups in DeepSeek Harness on networks that reset the post-quantum hybrid handshake.",
