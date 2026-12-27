@@ -23,7 +23,7 @@ It does **not** fix authentication errors, quota/rate limits, invalid model name
 
 ## What causes this
 
-DSH `0.3.0-rc.4` runs its Host on Electron `44.11.5` with Node `24.22.3`. Its default TLS stack advertises the post-quantum hybrid group `X25519MLKEM768` and sends it as the TLS key share by default. Some network paths drop, stall, or reset connections using that larger handshake. This has already been documented for other clients on Russian ISP networks, for example in [OpenCode PR #64572](https://github.com/anomalyco/opencode/pull/64572).
+The DSH Host runs on Electron `44.11.5` with Node `24.22.3` (checked on DSH `0.3.0-rc.4` and `0.4.0-rc.1`). Its default TLS stack advertises the post-quantum hybrid group `X25519MLKEM768` and sends it as the TLS key share by default. Some network paths drop, stall, or reset connections using that larger handshake. This has already been documented for other clients on Russian ISP networks, for example in [OpenCode PR #64572](https://github.com/anomalyco/opencode/pull/64572).
 
 When a full DSH request is sent with that default handshake on an affected connection, the request often fails after about 19 seconds with `read ECONNRESET`. A long stream can also be reset after roughly 70 seconds. Changing the endpoint URL, credentials, model name, prompt size, or retry count does not fix it.
 
@@ -49,7 +49,7 @@ The plugin does not change provider or subscription settings or credentials. It 
 
 ## Requirements
 
-- DeepSeek Harness with `engines.dsh` matching `^0.3.0-rc.4`. Tested on DSH Desktop `0.3.0-rc.4` on Windows.
+- DeepSeek Harness with `engines.dsh` matching `^0.3.0-rc.4 || ^0.4.0-rc.1` (DSH 0.3.0-rc.4 and 0.4.0-rc.1 or later within those minor releases). Tested on DSH Desktop `0.3.0-rc.4` and `0.4.0-rc.1` on Windows.
 - The code only uses Node's built-in `node:tls` API and can run wherever the DSH Host runs.
 - This is a Host plugin. It affects TLS connections made by the DSH Host process that use Node's default TLS curve. It does not change other applications, browser connections, or spawned shell commands.
 
@@ -114,7 +114,7 @@ Related: [OpenCode PR #64572 — fall back to the classical TLS handshake on net
 
 Плагин помогает, если DSH на некоторых сетях (в частности, у части российских интернет-провайдеров) получает `Connection error.: read ECONNRESET` при работе через API AiTunnel или по подписке OpenCode Go от платформы OpenCode, хотя в других клиентах всё работает. DSH использует Node 24 с постквантовым TLS-рукопожатием `X25519MLKEM768`, которое такая сеть может сбрасывать. Плагин оставляет классические группы `X25519`, `P-256`, `P-384`; TLS 1.3 и проверка сертификатов продолжают работать.
 
-Установите плагин из локальной копии репозитория через **Plugins → Add plugin**, включите и полностью перезапустите DSH. Если у вас нет таких обрывов, плагин не нужен. Он снижает постквантовую защиту записанного трафика, поэтому это обход для совместимости, а не постоянная настройка для всех.
+Плагин совместим с DSH Desktop `0.3.0-rc.4` и `0.4.0-rc.1`. Установите его из локальной копии репозитория через **Plugins → Add plugin**, включите и полностью перезапустите DSH. Если у вас нет таких обрывов, плагин не нужен. Он снижает постквантовую защиту записанного трафика, поэтому это обход для совместимости, а не постоянная настройка для всех.
 
 ## License
 
